@@ -26,4 +26,3 @@ gedit
 
 # When you close the frontend app, this will stop the backend server
 kill $!
-Fakechange
