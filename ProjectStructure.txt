@@ -1,0 +1,14 @@
+EGGSHELL/
+├── CMakeLists.txt
+├── README.md
+├── src/
+│   ├── main.cpp
+│   └── app_launcher.h  // New C++ class for launching apps
+└── qml/
+    ├── main.qml
+    ├── components/
+    │   ├── Taskbar.qml
+    │   ├── StartMenu.qml
+    │   └── ElementalGeniusPromo.qml // New component for Start Menu
+    └── themes/
+        └── EggshellWin11.qml
