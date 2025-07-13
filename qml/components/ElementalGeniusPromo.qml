@@ -26,9 +26,9 @@ Rectangle {
         Button {
             text: "Start Trial"
             highlighted: true
-            // This now calls the C++ backend to launch the application
+            // This now calls the single, robust C++ launch function.
             onClicked: {
-                appLauncher.launch("elemental-genius");
+                appLauncher.launchElementalGenius();
             }
         }
     }
