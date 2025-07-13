@@ -1,39 +1,22 @@
-#ifndef APPLAUNCHER_H
-#define APPLAUNCHER_H
+#!/bin/bash
+# This script starts the Elemental Genius backend server and frontend application.
 
-#include <QObject>
-#include <QProcess>
-#include <QString>
-#include <QDir>
+# Finds the directory where this script is located
+DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
 
-class AppLauncher : public QObject
-{
-    Q_OBJECT
-public:
-    explicit AppLauncher(QObject *parent = nullptr) : QObject(parent) {}
+echo "Starting Elemental Genius backend server..."
+# 1. Start the server in its virtual environment
+source "$DIR/venv/bin/activate"
+python3 "$DIR/elemental-genius-complete.py" &
 
-public slots:
-    // This single function now handles the entire launch sequence.
-    void launchElementalGenius() {
-        // --- Step 1: Start the Flask Backend Server ---
-        // Command to activate the venv and run the Python script.
-        QString backendCommand = "source ../elemental_genius/backend/venv/bin/activate && python3 ../elemental_genius/backend/elemental-genius-complete.py";
-        
-        QProcess *backendProcess = new QProcess(this);
-        // We run this inside a shell to handle the 'source' command.
-        backendProcess->start("bash", QStringList() << "-c" << backendCommand);
-        
-        // Optional: you can connect to signals to check if it started correctly.
-        // For now, we assume it starts and proceed.
+# Wait a few seconds for the server to initialize
+sleep 3
 
-        // --- Step 2: Launch the Electron Frontend ---
-        // This command would launch the built Electron app.
-        // We will use a placeholder (like gedit) to demonstrate functionality.
-        // Replace 'gedit' with 'npm start --prefix ../elemental_genius/frontend'
-        // or the path to the executable AppImage.
-        QProcess *frontendProcess = new QProcess(this);
-        frontendProcess->startDetached("gedit"); // Placeholder for Electron app
-    }
-};
+echo "Launching Elemental Genius application..."
+# 2. Launch the frontend desktop app
+# IMPORTANT: Replace the placeholder 'gedit' with the command for your app.
+# Example: "$DIR/frontend/ElementalGenius.AppImage"
+gedit
 
-#endif // APPLAUNCHER_H
+# 3. Stop the backend server when the app is closed
+kill $!
