@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QProcess>
 #include <QString>
+#include <QDir>
 
 class AppLauncher : public QObject
 {
@@ -12,19 +13,26 @@ public:
     explicit AppLauncher(QObject *parent = nullptr) : QObject(parent) {}
 
 public slots:
-    void launch(const QString &program) {
-        // For demonstration, we use a placeholder command.
-        // In a real scenario, 'program' would be the path to the
-        // Elemental Genius AppImage or executable.
-        // Example: "/path/to/elemental-genius.AppImage"
-        QProcess *process = new QProcess(this);
+    // This single function now handles the entire launch sequence.
+    void launchElementalGenius() {
+        // --- Step 1: Start the Flask Backend Server ---
+        // Command to activate the venv and run the Python script.
+        QString backendCommand = "source ../elemental_genius/backend/venv/bin/activate && python3 ../elemental_genius/backend/elemental-genius-complete.py";
         
-        // As a functional placeholder, this will launch the GNOME calculator.
-        // Replace "gnome-calculator" with the actual command for Elemental Genius.
-        process->startDetached("gnome-calculator");
+        QProcess *backendProcess = new QProcess(this);
+        // We run this inside a shell to handle the 'source' command.
+        backendProcess->start("bash", QStringList() << "-c" << backendCommand);
         
-        // If you need to pass arguments, use the other startDetached() overload:
-        // process->startDetached(program, QStringList());
+        // Optional: you can connect to signals to check if it started correctly.
+        // For now, we assume it starts and proceed.
+
+        // --- Step 2: Launch the Electron Frontend ---
+        // This command would launch the built Electron app.
+        // We will use a placeholder (like gedit) to demonstrate functionality.
+        // Replace 'gedit' with 'npm start --prefix ../elemental_genius/frontend'
+        // or the path to the executable AppImage.
+        QProcess *frontendProcess = new QProcess(this);
+        frontendProcess->startDetached("gedit"); // Placeholder for Electron app
     }
 };
 
