@@ -1,14 +1,22 @@
 EGGSHELL/
 ├── CMakeLists.txt
 ├── README.md
+├── setup_and_run.sh          // New: Main script to set up and launch everything
 ├── src/
 │   ├── main.cpp
-│   └── app_launcher.h  // New C++ class for launching apps
+│   └── app_launcher.h
+└── elemental_genius/         // New: Directory for all EG components
+│   ├── backend/
+│   │   └── elemental-genius-complete.py
+│   └── frontend/
+│       │ // (Electron/React project source would go here)
+│       └── package.json // Placeholder for Electron project
+│
 └── qml/
     ├── main.qml
     ├── components/
     │   ├── Taskbar.qml
     │   ├── StartMenu.qml
-    │   └── ElementalGeniusPromo.qml // New component for Start Menu
+    │   └── ElementalGeniusPromo.qml
     └── themes/
         └── EggshellWin11.qml
