@@ -1,0 +1,14 @@
+/EGGSHELL_PROJECT/
+├── eggshell-gnome-extension/      # The EGGSHELL Desktop Environment
+│   ├── extension.js
+│   ├── metadata.json
+│   ├── prefs.js
+│   └── stylesheet.css
+│
+└── elemental-genius-backend/      # The Elemental Genius Educational Platform
+    ├── app.py
+    ├── models.py
+    ├── config.py
+    ├── requirements.txt
+    └── auth/
+        └── google_play_verifier.py
