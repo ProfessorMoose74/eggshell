@@ -1,0 +1,8 @@
+{
+  "name": "EGGSHELL Desktop",
+  "description": "A Windows 11-inspired desktop environment for learning. The Learning Shell for Linux.",
+  "uuid": "eggshell@example.com",
+  "shell-version": ["47"],
+  "url": "https://github.com/example/eggshell",
+  "version": 1
+}
