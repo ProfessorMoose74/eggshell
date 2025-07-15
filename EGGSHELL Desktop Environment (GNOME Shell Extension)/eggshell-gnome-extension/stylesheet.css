@@ -1,0 +1,16 @@
+/* EGGSHELL Stylesheet for Ubuntu 25 (GNOME 47) */
+
+/* Style for a centered dock */
+.eggshell-centered-dock {
+    /* This requires more complex layout adjustments in JS, */
+    /* but CSS can handle the styling. */
+    margin: 0 auto;
+}
+
+/* Rounded corners for the panel */
+#panel {
+    border-radius: 12px 12px 0 0;
+    margin: 4px 100px 0 100px;
+    background-color: rgba(30, 30, 30, 0.8);
+    backdrop-filter: blur(15px);
+}
