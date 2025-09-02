@@ -13,13 +13,23 @@ This repository contains the complete source code for the EGGSHELL desktop envir
 - **Kernel Support**: Linux 5.15+ (LTS) through 6.x series
 - **System Dependencies**: Qt 6, g++ (C++20), Python 3.10+, Node.js/npm (for Electron)
 
-### How to Build and Run
+### Quick Installation
 
-This project supports multiple Linux distributions with automated setup scripts.
+#### One-Line Web Installer (NEW!)
+Install EGGSHELL directly from the web with a single command:
+```bash
+curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/eggshell/main/web_installer.sh | bash
+```
+Or using wget:
+```bash
+wget -qO- https://raw.githubusercontent.com/YOUR_USERNAME/eggshell/main/web_installer.sh | bash
+```
+
+#### Manual Installation
 
 1.  **Make Scripts Executable:**
     ```bash
-    chmod +x detect_distro.sh setup_and_run.sh install_eggshell.sh
+    chmod +x detect_distro.sh setup_and_run.sh install_eggshell.sh web_installer.sh
     ```
 
 2.  **Install System Dependencies (Optional):**
@@ -56,3 +66,17 @@ This project supports multiple Linux distributions with automated setup scripts.
     2.  It launches the frontend application (currently a placeholder, easily swappable for the real Electron app).
 
 This completes the full implementation of the EGGSHELL program, integrating all components into a cohesive and functional desktop experience.
+
+### Website Integration
+
+EGGSHELL can be easily integrated into your website for one-click installations. See `WEBSITE_INTEGRATION.md` for:
+- HTML/JavaScript installation widgets
+- React/WordPress components  
+- CDN setup instructions
+- Security best practices
+
+The web installer (`web_installer.sh`) provides:
+- Automatic distribution detection
+- Dependency installation
+- Desktop launcher creation
+- Complete setup in one command
