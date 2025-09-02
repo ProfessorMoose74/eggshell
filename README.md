@@ -5,29 +5,47 @@
 This repository contains the complete source code for the EGGSHELL desktop environment and its integration with the Elemental Genius educational platform.
 
 ### Target Platform
-- **Primary OS**: openSUSE Leap 15.6 / 16
+- **Supported Distributions**: 
+  - openSUSE Leap 15.6 / 16.0
+  - openSUSE Tumbleweed (latest)
+  - Ubuntu 22.04 LTS (Jammy Jellyfish)
+  - Ubuntu 24.04 LTS (Noble Numbat)
+- **Kernel Support**: Linux 5.15+ (LTS) through 6.x series
 - **System Dependencies**: Qt 6, g++ (C++20), Python 3.10+, Node.js/npm (for Electron)
 
 ### How to Build and Run
 
-This project is fully automated with a setup script.
+This project supports multiple Linux distributions with automated setup scripts.
 
-1.  **Make the Script Executable:**
-    First, give the setup script permission to run.
-    ```
-    chmod +x setup_and_run.sh
+1.  **Make Scripts Executable:**
+    ```bash
+    chmod +x detect_distro.sh setup_and_run.sh install_eggshell.sh
     ```
 
-2.  **Run the Automation Script:**
-    Execute the script from the root directory of the project. It will handle everything:
-    - Setting up the Python backend environment.
-    - Installing required Python packages.
-    - Compiling the C++ desktop shell.
-    - Launching the application.
-
+2.  **Install System Dependencies (Optional):**
+    For a complete desktop environment setup:
+    ```bash
+    ./install_eggshell.sh
     ```
+
+3.  **Build and Run EGGSHELL:**
+    The main setup script automatically detects your distribution and installs dependencies:
+    ```bash
     ./setup_and_run.sh
     ```
+
+    This script will:
+    - Detect your Linux distribution and kernel version
+    - Install appropriate system dependencies (Qt 6, Python 3, build tools)
+    - Set up the Python backend virtual environment
+    - Build the C++ desktop application using CMake
+    - Launch the EGGSHELL desktop environment
+
+### Distribution-Specific Notes
+
+- **openSUSE**: Uses zypper package manager, supports both Leap and Tumbleweed
+- **Ubuntu**: Uses apt package manager, works with both KDE and GNOME desktops  
+- **Dependencies**: See `dependencies.md` for complete package lists
 
 ### How It Works
 

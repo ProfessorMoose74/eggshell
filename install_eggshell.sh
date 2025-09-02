@@ -1,13 +1,42 @@
 #!/bin/bash
 
-# EGGSHELL Automated Installer for openSUSE Leap 15.6
+# EGGSHELL Automated Installer for Multiple Linux Distributions
 # This script automates the setup of the EGGSHELL desktop environment.
+# Supports: openSUSE Leap 15.6/16.0, openSUSE Tumbleweed, Ubuntu 22.04/24.04
 
 echo "--- Starting EGGSHELL Installation ---"
 
-# Step 1: Install necessary tools (Git for downloading themes)
-echo "[INFO] Installing required software..."
-sudo zypper install -y git
+# Load distribution detection
+if [ -f "./detect_distro.sh" ]; then
+    source ./detect_distro.sh
+else
+    echo "Error: detect_distro.sh not found. Please ensure it's in the same directory."
+    exit 1
+fi
+
+# Step 1: Update system and install necessary tools
+echo "[INFO] Updating system and installing required software..."
+sudo $PKG_UPDATE
+
+case "$DISTRO" in
+    "opensuse"* | "suse"*)
+        sudo $PKG_INSTALL git plasma5-desktop plasma5-workspace kde-cli-tools5
+        DESKTOP_ENV="kde"
+        ;;
+    "ubuntu" | "debian")
+        sudo $PKG_INSTALL git kde-plasma-desktop plasma-workspace kde-cli-tools
+        # Also support GNOME on Ubuntu
+        if command -v gnome-shell &> /dev/null; then
+            DESKTOP_ENV="gnome"
+        else
+            DESKTOP_ENV="kde"
+        fi
+        ;;
+    *)
+        sudo $PKG_INSTALL git
+        DESKTOP_ENV="unknown"
+        ;;
+esac
 
 # Step 2: Create directories for custom themes
 echo "[INFO] Creating theme directories..."
@@ -26,10 +55,24 @@ echo "[INFO] Installing visual themes..."
 /tmp/whitesur/install.sh -l -c Dark -N 'EGGSHELL'
 /tmp/whitesur-icons/install.sh -a
 
-# Step 5: Apply the basic theme settings using Plasma's tools
-# This sets the global theme. Further customization is in the next phase.
-echo "[INFO] Applying EGGSHELL theme..."
-lookandfeeltool -a com.vinceliuice.EGGSHELL.Dark
+# Step 5: Apply the basic theme settings using desktop environment tools
+echo "[INFO] Applying EGGSHELL theme for $DESKTOP_ENV..."
+if [ "$DESKTOP_ENV" = "kde" ]; then
+    # KDE Plasma theme application
+    if command -v lookandfeeltool &> /dev/null; then
+        lookandfeeltool -a com.vinceliuice.EGGSHELL.Dark
+    else
+        echo "Warning: lookandfeeltool not available, skipping theme application"
+    fi
+elif [ "$DESKTOP_ENV" = "gnome" ]; then
+    # GNOME theme application
+    if command -v gsettings &> /dev/null; then
+        gsettings set org.gnome.desktop.interface gtk-theme 'WhiteSur-Dark'
+        gsettings set org.gnome.desktop.interface icon-theme 'WhiteSur-dark'
+    fi
+else
+    echo "Warning: Unknown desktop environment, manual theme configuration required"
+fi
 
 # Step 6: Create the 'Terminology Translator' shortcuts
 # These shortcuts launch common apps but use Windows-familiar names.
@@ -68,5 +111,10 @@ EOL
 chmod +x ~/Desktop/*.desktop
 
 echo "--- EGGSHELL Automated Installation Complete! ---"
+echo "System: $PRETTY_NAME"
+echo "Desktop Environment: $DESKTOP_ENV"
+echo "Kernel: $KERNEL_VERSION"
+echo ""
 echo "Please log out and log back in for all changes to take effect."
 echo "After logging back in, proceed with Phase 3 for manual adjustments."
+echo "For Ubuntu users: You may need to install additional KDE components if using GNOME."
