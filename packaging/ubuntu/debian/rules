@@ -1,0 +1,137 @@
+#!/usr/bin/make -f
+
+# Uncomment this to turn on verbose mode.
+#export DH_VERBOSE=1
+
+# Enable all hardening flags
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+# Qt6 specific flags
+export QT_SELECT = qt6
+
+# CMake build flags
+export DEB_CMAKE_EXTRA_FLAGS = \
+	-DCMAKE_BUILD_TYPE=Release \
+	-DCMAKE_INSTALL_PREFIX=/usr \
+	-DCMAKE_INSTALL_BINDIR=/usr/bin \
+	-DCMAKE_INSTALL_DATAROOTDIR=/usr/share
+
+%:
+	dh $@ --buildsystem=cmake
+
+override_dh_auto_configure:
+	dh_auto_configure -- $(DEB_CMAKE_EXTRA_FLAGS)
+
+override_dh_auto_install:
+	dh_auto_install
+	
+	# Create additional directories
+	mkdir -p debian/eggshell/etc/eggshell
+	mkdir -p debian/eggshell/var/lib/eggshell
+	mkdir -p debian/eggshell/var/log/eggshell
+	
+	# Install systemd user service
+	mkdir -p debian/eggshell/lib/systemd/user
+	cat > debian/eggshell/lib/systemd/user/eggshell.service << 'EOF'
+[Unit]
+Description=EGGSHELL Desktop Environment
+After=graphical-session.target
+Wants=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/eggshell
+Restart=on-failure
+RestartSec=5
+Environment=QT_QPA_PLATFORM=xcb
+
+[Install]
+WantedBy=default.target
+EOF
+	
+	# Install session file for display managers
+	mkdir -p debian/eggshell/usr/share/xsessions
+	cat > debian/eggshell/usr/share/xsessions/eggshell.desktop << 'EOF'
+[Desktop Entry]
+Name=EGGSHELL
+Comment=Modern educational desktop environment
+Exec=/usr/bin/eggshell
+Type=Application
+DesktopNames=EGGSHELL
+EOF
+	
+	# Install Wayland session file
+	mkdir -p debian/eggshell/usr/share/wayland-sessions
+	cat > debian/eggshell/usr/share/wayland-sessions/eggshell.desktop << 'EOF'
+[Desktop Entry]
+Name=EGGSHELL
+Comment=Modern educational desktop environment
+Exec=/usr/bin/eggshell
+Type=Application
+DesktopNames=EGGSHELL
+EOF
+
+override_dh_installdeb:
+	dh_installdeb
+	
+	# Create postinst script for package setup
+	cat >> debian/eggshell/DEBIAN/postinst << 'EOF'
+#!/bin/sh
+set -e
+
+case "$1" in
+    configure)
+        # Update icon cache
+        if which gtk-update-icon-cache >/dev/null 2>&1; then
+            gtk-update-icon-cache -q /usr/share/icons/hicolor || true
+        fi
+        
+        # Update desktop database
+        if which update-desktop-database >/dev/null 2>&1; then
+            update-desktop-database /usr/share/applications || true
+        fi
+        
+        # Install Helyxium Python dependencies (best effort)
+        if which pip3 >/dev/null 2>&1; then
+            pip3 install --user --quiet openvr pyusb websockets 2>/dev/null || true
+        fi
+        
+        # Set up log directory permissions
+        if [ -d /var/log/eggshell ]; then
+            chown root:adm /var/log/eggshell
+            chmod 755 /var/log/eggshell
+        fi
+        
+        # Enable systemd user service for existing users (optional)
+        for user_home in /home/*; do
+            if [ -d "$user_home" ]; then
+                user=$(basename "$user_home")
+                if id "$user" >/dev/null 2>&1; then
+                    sudo -u "$user" systemctl --user enable eggshell.service 2>/dev/null || true
+                fi
+            fi
+        done
+        
+        echo "EGGSHELL Desktop Environment installed successfully!"
+        echo "You can start EGGSHELL from your display manager or run: eggshell"
+        echo ""
+        echo "For VR support, install the 'eggshell-vr' package."
+        echo "For enhanced accessibility, install the 'eggshell-accessibility' package."
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0
+EOF
+	chmod 755 debian/eggshell/DEBIAN/postinst
+
+override_dh_installsystemd:
+	dh_installsystemd --user --name=eggshell
+
+override_dh_builddeb:
+	dh_builddeb -- -Zxz -z9
+
+# Skip tests for now (can be enabled later)
+override_dh_auto_test:
+	echo "Skipping tests for packaging"

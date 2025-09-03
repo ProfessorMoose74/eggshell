@@ -1,0 +1,114 @@
+Source: eggshell
+Section: x11
+Priority: optional
+Maintainer: EGGSHELL Project <support@eggshell-desktop.org>
+Build-Depends: debhelper-compat (= 13),
+               cmake (>= 3.16),
+               g++,
+               qt6-base-dev (>= 6.2),
+               qt6-declarative-dev (>= 6.2),
+               qt6-multimedia-dev (>= 6.2),
+               qt6-speech-dev (>= 6.2),
+               qt6-websockets-dev (>= 6.2),
+               qt6-tools-dev,
+               pkg-config,
+               libudev-dev,
+               desktop-file-utils,
+               hicolor-icon-theme
+Standards-Version: 4.6.0
+Homepage: https://eggshell-desktop.org
+Vcs-Git: https://github.com/eggshell-project/eggshell.git
+Vcs-Browser: https://github.com/eggshell-project/eggshell
+Rules-Requires-Root: no
+
+Package: eggshell
+Architecture: any
+Depends: ${shlibs:Depends},
+         ${misc:Depends},
+         qt6-base (>= 6.2),
+         qt6-declarative (>= 6.2),
+         qt6-multimedia (>= 6.2),
+         qt6-speech (>= 6.2),
+         qt6-websockets (>= 6.2),
+         python3 (>= 3.8),
+         python3-pip,
+         python3-pyqt6,
+         python3-requests,
+         python3-websockets
+Recommends: pulseaudio,
+            espeak-ng,
+            festival,
+            python3-openvr,
+            steam
+Suggests: openvr-dev,
+          steamvr
+Description: Modern educational desktop environment with VR/AR integration
+ EGGSHELL is a modern, Android-inspired desktop environment specifically
+ designed for educational use. It provides a child-friendly interface
+ with comprehensive VR/AR capabilities and accessibility features.
+ .
+ Key features include:
+  * Android-like mobile interface optimized for kids
+  * Voice control and speech recognition
+  * Full VR/AR integration with Helyxium universal VR platform
+  * Comprehensive accessibility features for hearing impaired
+  * Dynamic wallpapers and modern UI effects
+  * Integrated Elemental Genius educational platform
+  * Multi-language support
+  * Touch-friendly interactions and gesture support
+ .
+ Perfect for schools, educational institutions, and home learning
+ environments where children need an intuitive, safe, and educational
+ computing experience.
+
+Package: eggshell-dev
+Architecture: any
+Section: libdevel
+Depends: eggshell (= ${binary:Version}),
+         ${misc:Depends},
+         qt6-base-dev,
+         qt6-declarative-dev
+Description: Development files for EGGSHELL desktop environment
+ This package contains the development files needed to build applications
+ for the EGGSHELL desktop environment, including headers and example code.
+
+Package: eggshell-vr
+Architecture: any
+Depends: eggshell (= ${binary:Version}),
+         ${misc:Depends},
+         python3-openvr,
+         python3-usb
+Recommends: steamvr,
+            steam
+Description: VR/AR integration package for EGGSHELL
+ This package provides enhanced VR/AR capabilities for EGGSHELL through
+ the Helyxium universal VR platform integration. Includes support for:
+  * Meta Quest devices (1, 2, 3, Pro, 3S)
+  * PlayStation VR (PSVR, PSVR2)
+  * Valve Index and HTC Vive series
+  * Windows Mixed Reality headsets
+  * Apple Vision Pro
+  * Pico and other standalone headsets
+ .
+ Educational VR sessions include mathematics, science, language learning,
+ and historical exploration content.
+
+Package: eggshell-accessibility
+Architecture: any
+Depends: eggshell (= ${binary:Version}),
+         ${misc:Depends},
+         espeak-ng,
+         festival
+Recommends: pulseaudio,
+            speech-dispatcher,
+            orca
+Description: Enhanced accessibility features for EGGSHELL
+ This package provides additional accessibility features for EGGSHELL:
+  * Advanced screen reader integration
+  * Voice synthesis and speech recognition
+  * Visual sound indicators for hearing impaired
+  * High contrast themes and large text support
+  * Customizable keyboard and mouse alternatives
+ .
+ Essential for inclusive educational environments and users with
+ special accessibility needs.

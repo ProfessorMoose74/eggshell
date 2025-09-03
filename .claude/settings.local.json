@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(C:\\Users\\rober\\Git\\eg-android-app-old\\src\\components/**)",
+      "Read(C:\\Users\\rober\\Git\\eg-android-app-old\\src\\components/**)",
+      "Read(C:\\Users\\rober\\Git\\helyxium/**)",
+      "Read(C:\\Users\\rober\\Git\\helyxium/**)",
+      "Read(C:\\Users\\rober\\Git\\helyxium\\src\\core/**)",
+      "Read(C:\\Users\\rober\\Git\\helyxium\\src\\detection/**)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

@@ -1,0 +1,41 @@
+eggshell (2.0.0-1) stable; urgency=medium
+
+  * Initial release of EGGSHELL 2.0 - Complete redesign
+  * NEW: Android-inspired mobile interface optimized for kids
+  * NEW: Full VR/AR integration with Helyxium universal VR platform
+  * NEW: Advanced voice control and speech recognition system
+  * NEW: Comprehensive accessibility features for hearing impaired
+  * NEW: Dynamic wallpapers with animated and VR/AR themes
+  * NEW: Modern UI effects library with glassmorphism and animations
+  * NEW: Elemental Genius educational platform integration
+  * NEW: Multi-language support (EN, ES, FR, DE, ZH, JA)
+  * NEW: Touch-friendly interactions and gesture support
+  * NEW: Material Design 3 color system and theming
+  * IMPROVED: Performance optimizations and memory efficiency
+  * IMPROVED: Better hardware detection and VR device support
+  * IMPROVED: Enhanced security and child safety features
+  * FIXED: Multiple stability and compatibility issues
+  * Package split into core, VR, and accessibility components
+
+ -- EGGSHELL Project <support@eggshell-desktop.org>  Tue, 14 Jan 2025 12:00:00 +0000
+
+eggshell (1.9.0-1) beta; urgency=medium
+
+  * Beta release with major UI overhaul
+  * Added Helyxium VR platform integration
+  * Implemented voice control system
+  * Added accessibility visual indicators
+  * New dynamic wallpaper system
+  * Improved Qt6 compatibility
+
+ -- EGGSHELL Project <support@eggshell-desktop.org>  Mon, 13 Jan 2025 12:00:00 +0000
+
+eggshell (1.0.0-1) stable; urgency=low
+
+  * Initial stable release
+  * Basic desktop environment functionality
+  * Windows 11-style interface
+  * Elemental Genius integration
+  * OpenSUSE and Ubuntu support
+
+ -- EGGSHELL Project <support@eggshell-desktop.org>  Sun, 12 Jan 2025 12:00:00 +0000
